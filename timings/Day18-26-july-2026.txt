@@ -1,0 +1,26 @@
+Ansible — Using Ansible Facts
+
+Ansible automatically collects system information called facts. These facts can be used to get details such as the operating system, IP address, hostname, memory, and CPU information.
+Terraform — Variables, Outputs, and tfvars
+
+Terraform variables help us avoid hardcoding values directly in the configuration files
+
+
+Ansible Facts
+Automatically gathers system information from managed nodes.
+Examples: OS, IP address, hostname, CPU, memory.
+Module: setup
+Disable facts: gather_facts: no
+
+Terraform Variables & Outputs
+Variables make Terraform code reusable and dynamic.
+terraform.tfvars stores variable values.
+Outputs display resource information such as public IP, DNS, or IDs.
+
+Ansible Facts	Automatically collected system information
+Terraform Variables	Make infrastructure code reusable
+Terraform Outputs	Display important resource information
+Node Affinity	Controls Pod placement using node labels
+tar -czf	Creates a compressed .tar.gz archive
+Jenkins try-catch	Handles deployment failures
+GitLab after_script	Executes post-job commands; rollback must be explicitly configured

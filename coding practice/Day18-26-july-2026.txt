@@ -1,0 +1,135 @@
+Ansible — Using Ansible Facts
+- name: Show system facts for Navin Pathnex
+  hosts: all
+
+  tasks:
+    - name: Display OS information
+      debug:
+        var: ansible_facts['os_family']
+
+    - name: Display IP address
+      debug:
+        var: ansible_facts['default_ipv4']['address']
+--------------------------------------------------------------------
+Terraform — Variables, Outputs, and tfvars
+variables.tf
+
+variable "instance_type" 
+{
+  default = "c6a.12xlarge"
+}
+
+resource "aws_instance" "NavinPathnexServer"
+{
+  ami           = "ami-0abcd1234abcd1234"
+  instance_type = var.instance_type
+}
+
+---------------------------------------------------------
+Kubernetes — Node Affinity
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: navin-pathnex-affinity
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: disktype
+                operator: In
+                values:
+                  - ssd
+
+  containers:
+    - name: web
+      image: nginx
+
+---------------------------------------------------------
+Shell Script — Archive Log Files
+
+#!/bin/bash
+
+tar -czf /backup/navin-pathnex-logs-$(date +%F).tar.gz /var/log/
+
+echo "Logs archived successfully."
+
+---------------------------------------------------------
+Jenkins Pipeline — Rollback on Failure
+
+pipeline
+{
+    agent any
+
+    environment
+    {
+        INSTITUTE_NAME = "Navin Pathnex"
+    }
+
+    stages
+    {
+        stage('Deploy')
+        {
+            steps
+            {
+                script
+                {
+                    try
+                    {
+                        sh 'echo "Deploying $INSTITUTE_NAME application..."'
+
+                        // Simulate deployment failure
+                        sh 'exit 1'                                                                                                                   
+                    } 
+                    catch (Exception e) 
+                    {
+                        echo "Deployment failed. Rolling back $INSTITUTE_NAME application..."
+                    }
+                }
+             }
+        }
+    }
+} 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
