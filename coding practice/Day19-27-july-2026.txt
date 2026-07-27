@@ -1,0 +1,106 @@
+Ansible — Deploy Application Using Git
+- name: Deploy Navin Pathnex application from Git
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Install Git package
+      yum:
+        name: git
+        state: present
+
+    - name: Clone the application repository
+      git:
+        repo: "https://github.com/pathnex/app.git"
+        dest: "/opt/navin-pathnex-app"
+
+--------------------------------------------
+Terraform — Create MySQL RDS Instance
+resource "aws_db_instance" "NavinPathnexRDS"
+ {
+  allocated_storage      = 20
+  engine                 = "mysql"
+  instance_class         = "db.t3.micro"
+  username               = "admin"
+  password               = "NavinPathnex123"
+  skip_final_snapshot    = true
+ }
+----------------------------------------------------
+Kubernetes — Rolling Update Deployment
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: navin-pathnex-rollout
+
+spec:
+  replicas: 3
+
+  strategy:
+    type: RollingUpdate
+
+    rollingUpdate:
+      maxSurge: 2
+      maxUnavailable: 1
+
+  selector:
+    matchLabels:
+      app: navin-rollout
+
+  template:
+    metadata:
+      labels:
+        app: navin-rollout
+
+    spec:
+      containers:
+        - name: navin-app
+          image: nginx
+-----------------------------------------------
+Shell Script — Check Internet Connectivity
+#!/bin/bash
+
+if ping -c 2 google.com &> /dev/null; then
+    echo "Internet connectivity is available"
+else
+    echo "Internet connectivity is unavailable"
+fi
+------------------------------------------------- 
+Jenkins Pipeline — Manual Deployment Approval
+
+pipeline {
+    agent any
+
+    environment {
+        INSTITUTE_NAME = "Navin Pathnex"
+    }
+
+    stages {
+        stage('Deployment Approval') {
+            steps {
+                input message: "Approve deployment for $INSTITUTE_NAME?"
+
+                sh 'echo "Deployment approved and executed successfully!"'
+            }
+        }
+    }
+}
+-------------------------------------------------------------------------------
+GitLab CI — Manual Deployment Approval
+
+stages:
+  - deploy
+
+variables:
+  INSTITUTE_NAME: "Navin Pathnex"
+
+deploy:
+  stage: deploy
+  image: alpine:latest
+
+  script:
+    - echo "Deployment is ready for $INSTITUTE_NAME"
+
+  when: manual
+-----------------------------------------------------------------------
+

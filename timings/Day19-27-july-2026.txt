@@ -1,0 +1,23 @@
+
+Terraform Lifecycle 
+Terraform follows a declarative infrastructure lifecycle. First, we write the infrastructure configuration using Terraform files. Then we initialize the working directory using terraform init, which downloads the required providers and configures the backend.
+
+Next, we validate and format the configuration using terraform validate and terraform fmt. After that, terraform plan compares the desired configuration with the current Terraform state and the actual infrastructure, and shows the changes Terraform intends to make.
+
+Once the plan is reviewed, we run terraform apply to create or modify the infrastructure. Terraform maintains the infrastructure state in the state file, which helps it track the resources it manages and detect future changes.
+
+Whenever the configuration is modified, Terraform again compares the desired state with the current state and applies only the required changes. Finally, when the infrastructure is no longer needed, we can use terraform destroy to remove the resources managed by Terraform.
+
+Terraform modules
+Terraform modules are reusable containers for Terraform configuration files. They help us organize, standardize, and reuse infrastructure code. A module can accept inputs through variables and return values through outputs. The directory where Terraform commands are executed is called the root module, while modules called by it are called child modules. Modules can be local, stored in Git repositories, or sourced from the Terraform Registry.
+
+Root Module
+The directory where you run Terraform command.
+Child Module
+A module called by another module
+Local Module
+A module stored inside the same project or on the local machine.
+Remote Module
+A module stored in a remote Git repository.
+Terraform Registry Module
+A module downloaded from the Terraform Registry.
